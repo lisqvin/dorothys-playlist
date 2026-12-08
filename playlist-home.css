@@ -20,20 +20,18 @@
 :root {
   --page-inset: 60px;
   --column-gutter: 0px;
-  --page-top: 24px;
+  --page-top: clamp(56px, 7vw, 88px);
   --page-bottom: 160px;
   --sidebar-gap: 40px;
   --module-size: 100px;
   --stroke: 1pt;
   --intro-size: 24pt;
   --home-copy-size: 12pt;
-  --intro-font: "PP Palma Fizzy Local", "PP Palma Fizzy Medium", Georgia, serif;
-  --title-font: "PP Palma Local", "PP Palma Medium", Georgia, serif;
   --body-font: "Geist Local", Geist, system-ui, sans-serif;
   --body-copy-size: 9.5pt;
   --genre-tag-size: var(--body-copy-size);
   --nav-font-size: 11pt;
-  --bottom-nav-inset: max(32px, calc(env(safe-area-inset-bottom) + 16px));
+  --bottom-nav-inset: max(132px, calc(env(safe-area-inset-bottom) + 116px));
   --bottom-nav-height: calc(1.12 * var(--intro-size) + 16px);
   --bottom-nav-clearance: calc(var(--bottom-nav-inset) + var(--bottom-nav-height) + 12px);
   --profile-footer-gap: clamp(160px, 16vw, 280px);
@@ -53,13 +51,6 @@
   --info-gap: 15px;
   --info-inset: 10px;
   --info-width: 320px;
-}
-
-@font-face {
-  font-family: "PP Palma Local";
-  src: local("PP Palma Medium"), local("PPPalma-Medium");
-  font-weight: 500;
-  font-display: swap;
 }
 
 @font-face {
@@ -132,7 +123,7 @@ body {
 .sidebar-intro {
   grid-column: 1 / span 7;
   color: var(--ink);
-  font: 500 var(--intro-size)/1.12 var(--intro-font);
+  font: 700 var(--intro-size)/1.12 var(--body-font);
 }
 
 .sidebar-intro p { margin: 0; }
@@ -141,14 +132,14 @@ body {
   grid-column: 3 / -1;
   grid-row: 2;
   display: grid;
-  grid-template-columns: repeat(11, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
 }
 
 .playlist .song { width: 100%; height: auto; aspect-ratio: 1; }
 .playlist .song > .artwork { position: absolute; inset: 0; }
 
 @media (max-width: 900px) {
-  .playlist { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .playlist { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 
 @media (max-width: 1100px) {
@@ -188,7 +179,7 @@ body {
 }
 .detail-title {
   margin: 0;
-  font: 500 var(--detail-title-size)/1.05 var(--title-font);
+  font: 700 var(--detail-title-size)/1.05 var(--body-font);
 }
 .detail-artist {
   margin: 4px 0 0;
@@ -265,7 +256,7 @@ body {
 }
 .song-title {
   display: block;
-  font: 500 var(--hover-title-size)/1.05 var(--title-font);
+  font: 700 var(--hover-title-size)/1.05 var(--body-font);
 }
 .song-artist {
   display: block;
@@ -283,13 +274,6 @@ body {
   background: transparent;
   font: 400 11pt/1.25 var(--body-font);
   cursor: pointer;
-}
-
-@font-face {
-  font-family: "PP Palma Fizzy Local";
-  src: local("PP Palma Fizzy Medium"), local("PPPalma-FizzyMedium");
-  font-weight: 500;
-  font-display: swap;
 }
 
 .site-nav {
@@ -312,7 +296,7 @@ body {
   padding: 6px 4px;
   background: var(--paper);
   color: var(--ink);
-  font: 500 var(--intro-size)/1.12 var(--intro-font);
+  font: 700 var(--intro-size)/1.12 var(--body-font);
   text-decoration: none;
   text-transform: uppercase;
   transition: background-color var(--theme-hover-out), color var(--theme-hover-out);
@@ -789,7 +773,7 @@ body:has(.song-details:not([hidden])) .playlist-layout { padding-bottom: 0; }
   display: block;
   margin: 0 0 18px;
   color: var(--grey-darker);
-  font: 500 14px/1.1 var(--intro-font);
+  font: 700 14px/1.1 var(--body-font);
   text-transform: uppercase;
 }
 
@@ -855,7 +839,7 @@ body:has(.song-details:not([hidden])) .playlist-layout { padding-bottom: 0; }
 }
 
 .song-details .detail-title {
-  font: 500 27pt/1.05 var(--intro-font);
+  font: 700 27pt/1.05 var(--body-font);
 }
 
 .song-details .detail-artist {
@@ -1135,11 +1119,12 @@ body:has(.song-details:not([hidden])) .song-page-footer { padding-block-end: 28p
 
 .key-color-panel:not([hidden]) {
   --key-panel-inset: clamp(12px, 1.6vw, 30px);
+  --key-panel-offset: min(var(--page-top), 5svh);
   position: sticky;
-  top: var(--page-top);
+  top: var(--key-panel-offset);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  height: calc(100svh - var(--page-top) - var(--bottom-nav-clearance));
+  height: calc(100svh - var(--key-panel-offset) - var(--bottom-nav-clearance));
   font: 400 var(--body-copy-size)/1.35 var(--body-font);
 }
 
@@ -1179,7 +1164,7 @@ body:has(.song-details:not([hidden])) .song-page-footer { padding-block-end: 28p
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   justify-items: start;
-  padding: var(--page-top) var(--key-panel-inset) 14px;
+  padding: 24px var(--key-panel-inset) 14px;
 }
 .key-theme-title {
   display: flex;
@@ -1187,7 +1172,7 @@ body:has(.song-details:not([hidden])) .song-page-footer { padding-block-end: 28p
   align-items: flex-start;
   gap: 3px 9px;
   margin: 0 0 6px;
-  font: 500 clamp(16px, 1.5vw, 25px)/1.1 var(--intro-font);
+  font: 700 clamp(16px, 1.5vw, 25px)/1.1 var(--body-font);
   text-transform: uppercase;
 }
 .key-shape { margin: 0; font-size: var(--body-copy-size); }
