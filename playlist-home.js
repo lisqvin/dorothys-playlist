@@ -113,7 +113,6 @@
       "Collide with the Sky.jpeg",
       "Company- A Musical Comedy.jpeg",
       "COWBOY CARTER.jpeg",
-      "DeBÍ TiRAR MáS FOToS.jpeg",
       "Does You Inspire You.jpeg",
       "Dummy.jpeg",
       "Emotionalism.jpg",
@@ -145,7 +144,6 @@
       "KOREAN AMERICAN.jpeg",
       "L.A. Woman.jpg",
       "La vie en stone.jpeg",
-      "Les étoiles vagabondes - expansion.jpg",
       "Let It Die (UK Version).jpg",
       "Loveland.jpeg",
       "Masterpiece.jpg",
@@ -210,9 +208,16 @@
       "Wishbone.jpg",
       "Zankyo Reference.jpeg",
       "ZERO - FEVER Part.1",
-      "كوكتيل غنائي للفنان تووليت حصرياً لحبايب قلبي.jpeg",
       "西.jpeg",
     ].map(filename => [normalizeCoverName(filename.replace(/\.(?:jpe?g|png|webp)$/i, '')), filename]));
+
+    for (const [album, filename] of [
+      ['DeBÍ TiRAR MáS FOToS', 'DeBi TiRAR MaS FOToS.jpeg'],
+      ['Les étoiles vagabondes : expansion', 'Les etoiles vagabondes - expansion.jpg'],
+      ['كوكتيل غنائي للفنان تووليت حصرياً لحبايب قلبي', "Cocktail Ghena'y.jpeg"]
+    ]) {
+      localAlbumCovers.set(normalizeCoverName(album), filename);
+    }
 
     async function findLocalCover(album) {
       const filename = localAlbumCovers.get(normalizeCoverName(album));
