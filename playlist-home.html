@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dorothy’s Playlist Codex</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;700&family=Geist+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="./playlist-home.css">
+  <script src="./playlist-hover-layers.js" defer></script>
+  <script src="./playlist-key.js" defer></script>
+  <script src="./playlist-home.js" defer></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Site navigation">
+    <a class="nav-songs" href="#songs" aria-current="page">Songs</a>
+    <a class="nav-system" href="#system">System</a>
+  </nav>
+  <main class="playlist-layout" aria-label="Dorothy’s Playlist">
+    <section id="songs" class="playlist-information" aria-label="Playlist information">
+      <div class="playlist-introduction">
+        <div class="sidebar-intro">
+          <p>Every tile is a song that a queer person has listened to recently. Listen to the playlist by hovering over each tile!</p>
+        </div>
+        <div class="playlist-intro-copy">
+          <p><strong>Dorothy’s Playlist</strong> is a data visualization experience that captures the different ways that queers experience music, not based on sound but rather feel. Self-identifying queers submitted songs without tailoring entries based on the content of the songs or the identities of the artists.</p>
+        </div>
+      </div>
+      <div class="home-filters">
+        <section class="song-sort" aria-labelledby="song-order-title">
+          <h2 id="song-order-title" class="section-subhead">Sort songs</h2>
+          <ul id="song-order" class="song-recommendation-list" aria-labelledby="song-order-title">
+            <li><button class="song-recommendation-name" type="button" value="original" aria-pressed="true">SHUFFLED</button></li>
+            <li><button class="song-recommendation-name" type="button" value="title-asc" aria-pressed="false">sort song A-Z</button></li>
+            <li><button class="song-recommendation-name" type="button" value="title-desc" aria-pressed="false">sort song Z-A</button></li>
+            <li><button class="song-recommendation-name" type="button" value="artist-asc" aria-pressed="false">sort artist A-Z</button></li>
+            <li><button class="song-recommendation-name" type="button" value="artist-desc" aria-pressed="false">sort artist Z-A</button></li>
+          </ul>
+        </section>
+        <section class="theme-filter" aria-labelledby="theme-filter-title">
+          <h2 id="theme-filter-title" class="section-subhead">View by themes</h2>
+          <button type="button" class="theme-show-all">reset</button>
+          <ul class="theme-options" role="list"></ul>
+        </section>
+        <section class="genre-filter" aria-labelledby="genre-filter-title">
+          <h2 id="genre-filter-title" class="section-subhead">View by genre</h2>
+          <p class="genre-note">Note that genre tags are the interpretations of each responder, not a consistent formula.</p>
+          <button type="button" class="genre-view-all">view all</button>
+          <ul class="genre-options"></ul>
+        </section>
+      </div>
+      <div class="playlist" role="group" aria-label="Songs">
+        <p class="playlist-genre-tag" hidden></p>
+      </div>
+    </section>
+    <section id="system" class="key-page" aria-label="The System" hidden>
+      <div class="key-copy">
+        <p>The rainbow emerged as an emblem of liberation in 1978, a landmark of the diversity and unity that is the queer community. Activist and designer Gilbert Baker led this departure from the pink triangle that gays and lesbians had reclaimed from Nazi concentration camp badges. The community deserved a symbol of joy that was not intertwined with mass tragedy, and thus the flag was born.</p>
+        <p>In the original design, the eight colors symbolize eight distinct themes: <button type="button" data-key-theme="sex">sex</button>, <button type="button" data-key-theme="life">life</button>, <button type="button" data-key-theme="healing">healing</button>, <button type="button" data-key-theme="sunlight">sunlight</button>, <button type="button" data-key-theme="nature">nature</button>, <button type="button" data-key-theme="magic">magic/art</button>, <button type="button" data-key-theme="serenity">serenity</button>, and <button type="button" data-key-theme="spirit">spirit</button>. In <strong>Dorothy’s Playlist</strong>, they are interpreted through the lyrics, production, and impact of music to classify different songs that queer people casually listen to. Each song is scored against the lyrical and sonic criteria of the categorical descriptions from 0 to 5, but only the themes that scored a 3/5 or above are depicted in the visualization.</p>
+        <p><strong>Dorothy’s Playlist</strong> is a data visualization experience that captures the different ways that queers experience music, not based on sound but rather feel. Queerness’s appearance in data visualization often looks like something disheartening, frustrating, or heavy. Like Baker’s flag, this site was built to reclaim data as everyday depictions of our joy and self-expression. Data visualization is often about wrapping things up so that it can be generalized and digestible. In contrast, part of the queer experience is to exist in “edge cases” that tend to get overlooked. As such, one way to “queer” data is to embrace holistic individualistic experiences instead of prescribing a uniform music listening experience to the queer community.</p>
+      </div>
+      <div class="key-strips" role="group" aria-label="Color themes"></div>
+    </section>
+    <section id="song-details" class="song-details" aria-labelledby="detail-title" hidden>
+      <button type="button" class="details-close">Back to the playlist</button>
+      <div class="song-page-grid">
+        <div class="song-page-story">
+          <div class="song-detail-header">
+            <div class="album-cover-frame">
+              <img class="album-cover" width="100" height="100" alt="" hidden>
+            </div>
+            <div class="song-detail-heading">
+              <h1 id="detail-title" class="detail-title" tabindex="-1"></h1>
+              <p class="detail-artist"></p>
+              <div class="song-detail-facts">
+                <ul class="song-genres" aria-label="Genres" hidden></ul>
+                <div class="song-metadata">
+                  <dl class="song-facts">
+                    <dt>Release date</dt><dd data-song-fact="releaseYear"></dd>
+                    <dt>Language</dt><dd data-song-fact="language"></dd>
+                    <dt>Album</dt><dd data-song-fact="album"></dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="song-page-measurements">
+            <section class="song-bpm" aria-label="Beats per minute">
+              <div class="bpm-field" aria-hidden="true" hidden>
+                <div class="bpm-beats"></div>
+                <span class="bpm-now"></span>
+              </div>
+              <dl class="song-facts">
+                <dt>BPM</dt><dd class="bpm-value"></dd>
+              </dl>
+            </section>
+            <section class="song-word-map" aria-label="Song length and word count">
+              <div class="song-word-map-tiles" aria-hidden="true"></div>
+              <dl class="song-facts">
+                <dt>Song length</dt><dd class="song-length-value"></dd>
+                <dt>Word count</dt><dd class="word-count-value"></dd>
+              </dl>
+            </section>
+          </div>
+        </div>
+        <div class="song-page-visuals">
+          <div class="song-page-indicator">
+            <h2 id="song-theme-scores-title" class="section-subhead">Queerness indicator</h2>
+            <div class="song-page-score-card">
+              <div class="song-page-art"><img alt="" hidden></div>
+              <section class="song-theme-scores" aria-labelledby="song-theme-scores-title">
+                <ul class="theme-score-list" role="list"></ul>
+                <p class="theme-score-description">Only themes that scored a 3/5 or more are represented in the tile.</p>
+              </section>
+            </div>
+            <section class="song-recommendations" aria-labelledby="song-recommendations-title" hidden>
+              <h2 id="song-recommendations-title" class="section-subhead">Discover similar songs</h2>
+              <div class="song-recommendation-content">
+                <ul class="song-recommendation-list"></ul>
+                <div class="song-recommendation-preview" hidden></div>
+              </div>
+            </section>
+          </div>
+          <section class="song-listener-responses" aria-label="Listener responses" hidden></section>
+        </div>
+      </div>
+      <div class="profile-theme-preview" aria-hidden="true" inert></div>
+    </section>
+  </main>
+  <footer class="song-page-footer">
+    <img src="./wordmark-wide.svg" width="1612" height="217" alt="Dorothy’s Playlist">
+    <p>Designed by Melissa Qin [2026]</p>
+  </footer>
+</body>
+</html>
