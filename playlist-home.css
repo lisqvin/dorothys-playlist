@@ -33,7 +33,7 @@
   --body-copy-size: 9.5pt;
   --genre-tag-size: var(--body-copy-size);
   --nav-font-size: 11pt;
-  --bottom-nav-inset: max(24px, calc(env(safe-area-inset-bottom) + 8px));
+  --bottom-nav-inset: max(32px, calc(env(safe-area-inset-bottom) + 16px));
   --bottom-nav-height: calc(1.12 * var(--intro-size) + 16px);
   --bottom-nav-clearance: calc(var(--bottom-nav-inset) + var(--bottom-nav-height) + 12px);
   --profile-footer-gap: clamp(160px, 16vw, 280px);
@@ -307,9 +307,6 @@ body {
 }
 
 .site-nav a {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   display: grid;
   place-items: center;
   padding: 6px 4px;
@@ -318,29 +315,14 @@ body {
   font: 500 var(--intro-size)/1.12 var(--intro-font);
   text-decoration: none;
   text-transform: uppercase;
-  transition: color var(--theme-hover-out);
-}
-
-.site-nav a::before {
-  content: "";
-  position: absolute;
-  inset: -10% -14%;
-  z-index: -1;
-  border-radius: 50%;
-  background: var(--ink);
-  filter: blur(var(--theme-ellipse-blur));
-  opacity: 0;
-  transition: opacity var(--theme-hover-out);
+  transition: background-color var(--theme-hover-out), color var(--theme-hover-out);
 }
 .site-nav a + a { border-inline-start: var(--stroke) solid var(--ink); }
 .site-nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 .site-nav a:not([aria-current="page"]):is(:hover, :focus-visible) {
+  background-color: var(--ink);
   color: var(--paper);
-  transition: color var(--theme-hover-in);
-}
-.site-nav a:not([aria-current="page"]):is(:hover, :focus-visible)::before {
-  opacity: 1;
-  transition: opacity var(--theme-hover-in);
+  transition: background-color var(--theme-hover-in), color var(--theme-hover-in);
 }
 
 .theme-filter {
@@ -1241,5 +1223,5 @@ body:has(.song-details:not([hidden])) .song-page-footer { padding-block-end: 28p
 
 @media (prefers-reduced-motion: reduce) {
   .key-band, .key-band::before, .key-copy button::before, .profile-theme-preview,
-  .site-nav a, .site-nav a::before { transition: none; }
+  .site-nav a { transition: none; }
 }
